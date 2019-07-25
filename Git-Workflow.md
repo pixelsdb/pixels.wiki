@@ -64,3 +64,13 @@ $ [dev] git push origin dev
 
 ### Releases
 The dev branch will be merged into the base branch when they're stable, and hopefully we can release a new version after each merge with a release note.
+
+### Tips
+#### Ref logs
+`git log -g` is a good start to find your lost/hidden commits.
+If you don't want to browse all commits manually, try searching it (`git log -Sfoo -g`).
+#### Git merge
+`git merge --squash branch-x` will produce the working tree and index state as if a real merge happened (except for the merge information), but do not actually make a commit.
+`git merge --no-ff branch-x` will create a merge commit even when they can be fast forwarded.
+#### Git stash
+`git stash` is a good tool to save local modifications away and reverts the working directory to match the HEAD commit.
