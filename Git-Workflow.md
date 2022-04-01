@@ -1,53 +1,46 @@
 ### Glossary
-+ **upstream (repo)**: the repository that we forked from.
++ **upstream (repo)**: the repository that we forked from, e.g., `pixelsdb/pixels`.
 + **origin (repo)**: the forked repository under our own account.
 + **local (repo)**: locally working repository cloned from the origin.
-+ **dev (branch)**: the default branch for currently actively developing codebase. it can simply be `dev` or a current version `vx.x`.
-+ **base (branch)**: the default branch for currently stable codebase. we refer this to `master` currently.
++ **stable (branch)**: the default branch for stable codebase. All the changes made in this branch should be tested and reviewed. Currently, it is simply the `master` branch.
 
 ### Principle: Issue First, Code After, and PR Finally
-I think it might be a good practice to describe what you're working on as a issue first before you code, so others get to know what you're working on, and you can motivate yourself with a detailed plan and a clear goal.
+Describe what you're working on as an issue before you code.
+For a big issue with multiple stages, create a PR to merge the code of each stage into `upstream`.
 Finally, a solid PR closes the issue.
-However, for some quick commits that is so simple and evident itself (like fixing a typo in the documentation), I think we can save the time for issues and just work on it directly with a clear commit log.
 
-### Workflow: Always Keep Master Clean
-I assume the workflow should cover following scenarios:
-1. adding a new feature to the codebase.
-2. fixing bugs in existing stable codebase.
-3. resolving issues. this will cover above two in most time.
-
-If everything is in order, we do one thing at a time locally.
-And in this case, we:
-(1) maintain a dev branch as the development branch in our local repo.
-(2) checkout to a new branch for each assignment, like issue#x, feature-x, etc.
-(3) work on the new branch, make commits early and often to keep tracking of changes, and sync with the origin repo for checkpoints.
-(4) done with the new branch, checkout back to the base branch, pull from the upstream dev branch to see if we fall behind, and checkout back to the new branch, rebase new commits from the upstream and resolve conflicts if any exist.
+### Workflow: Always Keep `master` Clean
+After creating an issue, for example, Issue #100, we follow these steps to work on it:
+(1) use the `master` branch as the stable branch in our `local` repo.
+(2) checkout to a new branch named `ISSUE-100` for this issue.
+(3) work on the new branch, make commits to this branch.
+(4) done with the new branch, checkout back to the `master` branch, pull from the `upstream/master` branch to see if we fall behind, and checkout back to the new branch, rebase new commits from the upstream and resolve conflicts (if any).
 (5) the rebase can be interactive to squash several commits into a single descriptive commit. this is to prevent lots of small commits make the commit history ugly.
-(6) now merge our new branch locally, and push back to the origin.
+(6) now merge our new branch locally, and push back to `origin/ISSUE-100`.
 (7) raise a PR in the origin, push new commits to the upstream dev branch.
 
 An example would be like this.
 ```shell
-$ [dev] git checkout -b 13-BUGFIX-type_error
+$ [dev] git checkout -b ISSUE-100
 # fixing bugs ......
-$ [13-BUGFIX-type_error] git commit -m "fix long type error"
-$ [13-BUGFIX-type_error] git push -u origin 13-BUGFIX-type_error
-$ [13-BUGFIX-type_error] git commit -m "add long type test"
-$ [13-BUGFIX-type_error] git push origin 13-BUGFIX-type_error
-$ [13-BUGFIX-type_error] git commit -m "fix float type error"
-$ [13-BUGFIX-type_error] git push origin 13-BUGFIX-type_error
-$ [13-BUGFIX-type_error] git commit -m "add float type test"
-$ [13-BUGFIX-type_error] git push origin 13-BUGFIX-type_error
-$ [13-BUGFIX-type_error] git checkout dev
-# pull from the upstream and merge with local dev
-$ [dev] git pull upstream dev
+$ [ISSUE-100] git commit -m "fix long type error"
+$ [ISSUE-100] git push -u ISSUE-100
+$ [ISSUE-100] git commit -m "add long type test"
+$ [ISSUE-100] git push origin ISSUE-100
+$ [ISSUE-100] git commit -m "fix float type error"
+$ [ISSUE-100] git push origin ISSUE-100
+$ [ISSUE-100] git commit -m "add float type test"
+$ [ISSUE-100] git push origin ISSUE-100
+$ [ISSUE-100] git checkout master
+# pull from the upstream and merge with local master
+$ [master] git pull upstream master
 # rebase remote changes to the new branch
-$ [dev] git checkout 13-BUGFIX-type_error
-$ [13-BUGFIX-type_error] git rebase -i dev
+$ [master] git checkout ISSUE-100
+$ [ISSUE-100] git rebase -i master
 # during rebase, we can squash small commits, and merge them into one.
 # And write the commit message like:
 # 
-# [#13] BUGFIX: type error
+# [Issue #100] fix the bug...
 # * fix long type error
 # * add long type test
 # * fix float type error
@@ -56,14 +49,14 @@ $ [13-BUGFIX-type_error] git rebase -i dev
 # In this way, we can compact many local small commits into a big one, and make commit history clenan.
 
 # merge our new branch into local and commit to origin
-$ [13-BUGFIX-type_error]git checkout dev
-$ [dev] git merge --no-ff 13-BUGFIX-type_error
-$ [dev] git push origin dev
+$ [ISSUE-100]git checkout master
+$ [dev] git merge --no-ff ISSUE-100
+$ [dev] git push origin master
 # raise a PR for the bug fixing.
 ```
 
 ### Releases
-The dev branch will be merged into the base branch when they're stable, and hopefully we can release a new version after each merge with a release note.
+We can build a tag from the `upstream/master` for a released version.
 
 ### Tips
 #### Ref logs
