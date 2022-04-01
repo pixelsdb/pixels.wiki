@@ -24,7 +24,7 @@ An example would be like this.
 $ [dev] git checkout -b ISSUE-100
 # fixing bugs ......
 $ [ISSUE-100] git commit -m "fix long type error"
-$ [ISSUE-100] git push -u ISSUE-100
+$ [ISSUE-100] git push origin ISSUE-100
 $ [ISSUE-100] git commit -m "add long type test"
 $ [ISSUE-100] git push origin ISSUE-100
 $ [ISSUE-100] git commit -m "fix float type error"
